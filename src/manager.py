@@ -1,4 +1,4 @@
-from src.models import Apartment, Bill, Parameters, Tenant, Transfer
+from src.models import Apartment, Bill, Parameters, Tenant, Transfer, ApartmentSettlement, TenantSettlement
 
 
 class Manager:
@@ -36,8 +36,40 @@ class Manager:
             if year != bill.settlement_year and year != None:
                 continue
             lacznie += bill.amount_pln 
-            
         return lacznie
-    def rozliczenie(self, apartment_key, year, month,):
-            
+    
+    def create_apartment_settlement(self, apartment_key, year, month):
+        bills_sum = self.get_apartment_costs(apartment_key, year, month)
         
+        if bills_sum is None:
+            return None
+            
+        return ApartmentSettlement(
+            apartment=apartment_key, 
+            month=month,
+            year=year, 
+            total_rent_pln=0.0, 
+            total_bills_pln=bills_sum, 
+            total_due_pln=bills_sum
+        )
+    
+    def create_tenant_settlements(self, rozliczenie_m):
+        najemcy = [n for n in self.tenants.values() if n.apartment == rozliczenie_m.apartment]
+        
+        if not najemcy:
+            return []
+            
+        rachunki_na_osobe = rozliczenie_m.total_bills_pln / len(najemcy)
+        
+        return [
+            TenantSettlement(
+                tenant=najemca.name, 
+                apartment_settlement=rozliczenie_m.apartment,
+                month=rozliczenie_m.month,
+                year=rozliczenie_m.year,
+                rent_pln=0.0, 
+                bills_pln=rachunki_na_osobe,
+                total_due_pln=rachunki_na_osobe, 
+                balance_pln=0.0
+            ) for najemca in najemcy
+        ]
