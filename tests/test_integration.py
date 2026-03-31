@@ -61,7 +61,7 @@ def test_create_apartment_settlement():
     assert empty_settlement.total_rent_pln == 0.0
 
 def test_create_tenant_settlements():
-    # parameters = Parameters()
+    parameters = Parameters()
     manager = Manager(Parameters()) 
 
     rozliczenie_m = manager.create_apartment_settlement('apart-polanka', 2025, 1)
