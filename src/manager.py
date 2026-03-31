@@ -23,9 +23,21 @@ class Manager:
             if tenant.apartment not in self.apartments:
                 return False
         return True
-    def get_apartment_costs(self, apartment_key, year, month):
+    
+    def get_apartment_costs(self, apartment_key, year = None, month = None):
+        if apartment_key not in self.apartments:
+            return None
         lacznie = 0
         for bill in self.bills: 
+            if month != bill.settlement_month and month != None:
+                continue
+            if apartment_key != bill.apartment:
+                continue
+            if year != bill.settlement_year and year != None:
+                continue
             lacznie += bill.amount_pln 
-        return lacznie
             
+        return lacznie
+    def rozliczenie(self, apartment_key, year, month,):
+            
+        

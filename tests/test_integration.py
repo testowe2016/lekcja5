@@ -36,6 +36,6 @@ def test_apartment_bills():
     manager = Manager(parameters)
     assert manager.get_apartment_costs('apart-polanka', 2025, 1) == 910.0
     assert manager.get_apartment_costs('apart-polanka', 2025, 2) == 0.0
-    assert manager.get_apartment_costs('apart-niepolanka', 2025, 1) == 910.0
+    assert manager.get_apartment_costs('apart-niepolanka', 2025, 1) == None
     
     
